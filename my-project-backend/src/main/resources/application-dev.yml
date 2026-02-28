@@ -1,0 +1,62 @@
+# 开发环境配置
+springdoc:
+  paths-to-match: /api/**
+  swagger-ui:
+    operations-sorter: alpha
+spring:
+  mail:
+    host: smtp.163.com
+    username: javastudy111@163.com
+    password: SFxfE39P9Wf2icKi
+  rabbitmq:
+    addresses: localhost
+    username: admin
+    password: admin
+    virtual-host: /
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000ms
+  elasticsearch:
+    uris: localhost:9200
+    username: elastic
+    password: 123456
+  datasource:
+    url: jdbc:mysql://localhost:3306/study_main
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  security:
+    jwt:
+      key: 'abcdefghijklmn'
+      expire: 72
+      limit:
+        base: 10
+        upgrade: 300
+        frequency: 30
+    filter:
+      order: -100
+  web:
+    verify:
+      mail-limit: 60
+    flow:
+      period: 3
+      limit: 50
+      block: 30
+    cors:
+      origin: '*'
+      credentials: false
+      methods: '*'
+  minio:
+    endpoint: 'http://localhost:9000'
+    username: 'minio'
+    password: 'password'
+  weather:
+    api-host: 'kv487n5dxd.re.qweatherapi.com'
+    key: 8d3b57acbb0745adbdf56f8052fa8779
+  ai:
+    deepseek:
+      api-key: 'application-d5f62d037aedf3d2331980c6b3b4054d'
+      base-url: 'http://localhost:8099/chat/api/019b6eeb-bebc-7493-b604-23ca6ff2c8bf'
